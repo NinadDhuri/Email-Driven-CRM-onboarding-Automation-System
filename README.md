@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # Email-Driven CRM Onboarding Automation
 
 This project implements a backend system that ingests inbound emails, stores raw payloads, extracts attachments, creates onboarding tickets, validates document data, records event timelines, and sends queued notifications asynchronously.
@@ -124,5 +124,4 @@ See [sample_requests.http](/C:/Users/Administrator/Documents/Playground/sample_r
 - Notification delivery is simulated as queued/sent records rather than SMTP integration.
 - No Alembic migration history is included; schema is auto-created on startup and mirrored in `db/schema.sql`.
 =======
-# Email-Driven-CRM-onboarding-Automation-System
->>>>>>> ce12be6f7709662677f4fe95430e75ac38275056
+
