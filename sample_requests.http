@@ -1,0 +1,46 @@
+### Inbound email with Aadhaar + PAN
+POST http://localhost:8000/email/inbound
+Content-Type: application/json
+
+{
+  "message_id": "<msg-1001@example.com>",
+  "subject": "Onboarding request for Rahul Kumar",
+  "from_name": "Rahul Kumar",
+  "from_email": "rahul@example.com",
+  "body": "Name: Rahul Kumar\nEmail: rahul@example.com\nPhone: 9999999999\nAddress: Demo Address From Aadhaar\nAge: 31",
+  "attachments": [
+    {
+      "filename": "aadhaar_RAHULKUMAR_123456789012.pdf",
+      "content_type": "application/pdf",
+      "content_base64": "UERG"
+    },
+    {
+      "filename": "pan_RAHULKUMAR_ABCPK1234F.png",
+      "content_type": "image/png",
+      "content_base64": "UE5H"
+    }
+  ]
+}
+
+### Search tickets
+GET http://localhost:8000/tickets?q=Rahul
+
+### Fetch ticket
+GET http://localhost:8000/tickets/{{ticket_id}}
+
+### Fetch timeline
+GET http://localhost:8000/tickets/{{ticket_id}}/timeline
+
+### Fetch documents
+GET http://localhost:8000/tickets/{{ticket_id}}/documents
+
+### Reprocess
+POST http://localhost:8000/tickets/{{ticket_id}}/reprocess
+
+### Update status
+PATCH http://localhost:8000/tickets/{{ticket_id}}/status
+Content-Type: application/json
+
+{
+  "status": "approved"
+}
